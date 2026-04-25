@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlgoVisualizer Arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <main class="app">
+      <header class="topbar glass">
+        <div>
+          <h1>AlgoVisualizer Arcade</h1>
+          <p>Chain swaps, complete missions, and climb your local leaderboard.</p>
+        </div>
+        <div class="scoreboard">
+          <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+          <div class="stat"><span>Combo</span><strong id="combo">x1.0</strong></div>
+          <div class="stat"><span>Level</span><strong id="level">1</strong></div>
+          <div class="stat"><span>Best</span><strong id="best-score">0</strong></div>
+          <div class="stat"><span>Streak</span><strong id="streak">0</strong></div>
+          <div class="stat"><span>Stars</span><strong id="stars">0</strong></div>
+        </div>
+      </header>
+
+      <section class="controls glass">
+        <label>
+          Algorithm
+          <select id="algorithm">
+            <option value="bubble">Bubble Sort</option>
+            <option value="selection">Selection Sort</option>
+            <option value="insertion">Insertion Sort</option>
+            <option value="merge">Merge Sort</option>
+            <option value="quick">Quick Sort</option>
+            <option value="heap">Heap Sort</option>
+          </select>
+        </label>
+
+        <label>
+          Array Size
+          <input id="size" type="range" min="10" max="180" value="72" />
+          <span id="size-value">72</span>
+        </label>
+
+        <label>
+          Speed
+          <input id="speed" type="range" min="1" max="100" value="55" />
+          <span id="speed-value">55</span>
+        </label>
+
+        <label>
+          Dataset
+          <select id="dataset">
+            <option value="random">Random</option>
+            <option value="nearly">Nearly Sorted</option>
+            <option value="reversed">Reversed</option>
+            <option value="few-unique">Few Unique</option>
+          </select>
+        </label>
+
+        <label>
+          Theme
+          <select id="theme">
+            <option value="neon">Neon Night</option>
+            <option value="sunset">Cyber Sunset</option>
+            <option value="ice">Ice Pulse</option>
+            <option value="forest">Emerald Grid</option>
+          </select>
+        </label>
+
+        <label class="checkbox">
+          <input id="sound" type="checkbox" checked />
+          <span>Sound FX</span>
+        </label>
+
+        <div class="button-row">
+          <button id="shuffle">Shuffle</button>
+          <button id="start" class="primary">Start Run</button>
+          <button id="pause">Pause</button>
+          <button id="challenge">Daily Challenge</button>
+          <button id="reset">Reset Session</button>
+        </div>
+      </section>
+
+      <section class="arena glass">
+        <div id="bars" class="bars" aria-label="Sorting visualization bars"></div>
+        <div class="metrics">
+          <div><span>Comparisons</span><strong id="comparisons">0</strong></div>
+          <div><span>Swaps/Writes</span><strong id="swaps">0</strong></div>
+          <div><span>Time</span><strong id="elapsed">0.0s</strong></div>
+          <div><span>Mission</span><strong id="mission">Free Play</strong></div>
+        </div>
+      </section>
+
+      <section class="panels">
+        <section class="quests glass">
+          <h2>Achievements</h2>
+          <ul id="achievements"></ul>
+        </section>
+
+        <section class="leaderboard glass">
+          <h2>Local Leaderboard</h2>
+          <ol id="leaderboard"></ol>
+        </section>
+      </section>
+    </main>
+
+    <template id="achievement-template">
+      <li>
+        <span class="badge">🏆</span>
+        <div>
+          <strong class="title"></strong>
+          <p class="description"></p>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
