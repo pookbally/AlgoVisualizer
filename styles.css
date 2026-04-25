@@ -1,0 +1,284 @@
+:root {
+  --bg-1: #0b1024;
+  --bg-2: #1c2350;
+  --accent: #59f0ff;
+  --accent-2: #ff4fd8;
+  --text: #ecf2ff;
+  --muted: #a6b6d8;
+  --good: #6dff9f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, Segoe UI, system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top left, var(--bg-2), var(--bg-1));
+  overflow-x: hidden;
+}
+
+#particle-canvas,
+#fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.app {
+  width: min(1240px, 94vw);
+  margin: 24px auto;
+  display: grid;
+  gap: 16px;
+}
+
+.glass {
+  background: color-mix(in oklab, var(--bg-2), transparent 45%);
+  border: 1px solid color-mix(in oklab, var(--accent), white 72%);
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px color-mix(in oklab, var(--accent), transparent 74%);
+}
+
+.topbar {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+}
+
+h1 + p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(82px, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: right;
+}
+
+.stat span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.controls {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(130px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 5px;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.checkbox input {
+  width: 18px;
+  height: 18px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(11, 20, 58, 0.82);
+  color: var(--text);
+  padding: 9px;
+}
+
+.button-row {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+}
+
+button.primary {
+  border: 0;
+  color: #08113a;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+}
+
+.arena {
+  padding: 14px;
+}
+
+.bars {
+  height: 410px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.bar {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(to top, var(--accent), #c4f8ff);
+  opacity: 0.85;
+  transition: height 92ms linear, transform 80ms ease, filter 100ms ease;
+}
+
+.bar.active {
+  filter: brightness(1.32) drop-shadow(0 0 10px var(--accent));
+  transform: scaleY(1.035);
+}
+
+.bar.swap {
+  background: linear-gradient(to top, var(--accent-2), #ffd8f8);
+}
+
+.bar.sorted {
+  background: linear-gradient(to top, var(--good), #d8ffea);
+}
+
+.metrics {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.metrics div {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 12px;
+}
+
+.quests,
+.leaderboard {
+  padding: 12px;
+}
+
+#achievements,
+#leaderboard {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+#leaderboard {
+  counter-reset: row;
+}
+
+#leaderboard li,
+#achievements li {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#leaderboard li::before {
+  counter-increment: row;
+  content: counter(row);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.badge {
+  font-size: 1.2rem;
+}
+
+.achievement-pop {
+  animation: pop-in 420ms ease;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1080px) {
+  .topbar,
+  .controls,
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .scoreboard {
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+  }
+
+  .controls {
+    grid-template-columns: repeat(2, minmax(120px, 1fr));
+  }
+
+  .button-row {
+    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(100px, 1fr));
+  }
+}
